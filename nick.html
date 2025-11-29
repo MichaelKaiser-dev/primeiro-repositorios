@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empresa Tech - Inovação Moderna</title>
+    <style>
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Fontes e cores */
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background-color: #FFFFFF;
+            scroll-behavior: smooth; /* Adicionado para smooth scroll */
+        }
+
+        /* Header */
+        header {
+            background-color: #FFFFFF;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #007BFF;
+        }
+
+        header nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        header nav a {
+            text-decoration: none;
+            color: #007BFF;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        header nav a:hover {
+            color: #0056b3;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #E3F2FD 0%, #FFFFFF 100%);
+            padding: 100px 20px;
+            text-align: center;
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            color: #007BFF;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            color: #555;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            background-color: #007BFF;
+            color: #FFFFFF;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            margin-right: 20px; /* Espaço para o novo link */
+        }
+
+        .cta-button:hover {
+            background-color: #0056b3;
+        }
+
+        .learn-more {
+            color: #007BFF;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .learn-more:hover {
+            color: #0056b3;
+        }
+
+        /* Benefícios */
+        .benefits {
+            padding: 80px 20px;
+            background-color: #F8F9FA;
+            text-align: center;
+        }
+
+        .benefits h2 {
+            font-size: 2.5em;
+            color: #007BFF;
+            margin-bottom: 50px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .benefit-card {
+            background-color: #FFFFFF;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .benefit-card h3 {
+            color: #007BFF;
+            margin-bottom: 15px;
+        }
+
+        /* Depoimentos */
+        .testimonials {
+            padding: 80px 20px;
+            background-color: #FFFFFF;
+            text-align: center;
+        }
+
+        .testimonials h2 {
+            font-size: 2.5em;
+            color: #007BFF;
+            margin-bottom: 50px;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial {
+            background-color: #F8F9FA;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .testimonial p {
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .testimonial cite {
+            font-weight: bold;
+            color: #007BFF;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #007BFF;
+            color: #FFFFFF;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        footer .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        footer h3 {
+            margin-bottom: 15px;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer ul li {
+            margin-bottom: 10px;
+        }
+
+        footer ul li a {
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+
+        footer ul li a:hover {
+            text-decoration: underline;
+        }
+
+        footer p {
+            margin-top: 30px;
+            font-size: 0.9em;
+        }
+
+        /* Botão Voltar ao Topo */
+        .back-to-top {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background-color: #FFFFFF;
+            color: #007BFF;
+            padding: 10px 15px;
+            border-radius: 50%;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            transition: background-color 0.3s;
+        }
+
+        .back-to-top:hover {
+            background-color: #E3F2FD;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+
+            .benefits-grid, .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            footer .footer-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">TechNova</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#servicos">Serviços</a>
+            <a href="blog.html">Blog</a> <!-- Link simulado para página externa -->
+            <a href="#contato">Contato</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Inovação Tecnológica para o Futuro</h1>
+        <p>Transformamos ideias em soluções digitais eficientes e seguras, impulsionando seu negócio com tecnologia de ponta.</p>
+        <a href="#contato" class="cta-button">Comece Agora</a>
+        <a href="#sobre" class="learn-more">Saiba Mais</a> <!-- Link interno para benefícios -->
+    </section>
+
+    <section class="benefits" id="sobre">
+        <h2>Por Que Escolher a TechNova?</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <h3>Eficiência</h3>
+                <p>Otimize processos com nossas soluções automatizadas, reduzindo custos e aumentando produtividade.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>Segurança</h3>
+                <p>Proteja seus dados com tecnologias avançadas de cibersegurança e conformidade.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>Escalabilidade</h3>
+                <p>Cresça sem limites com plataformas flexíveis que se adaptam ao seu negócio.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>Inovação</h3>
+                <p>Fique à frente da concorrência com as últimas tendências em IA e cloud computing.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="servicos">
+        <h2>O Que Nossos Clientes Dizem</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial">
+                <p>"A TechNova revolucionou nossa operação com soluções inovadoras. Altamente recomendados!"</p>
+                <cite>- João Silva, CEO da Empresa X</cite>
+            </div>
+            <div class="testimonial">
+                <p>"Equipe profissional e resultados impressionantes. Nossa produtividade aumentou 40%."</p>
+                <cite>- Maria Oliveira, Diretora de TI</cite>
+            </div>
+            <div class="testimonial">
+                <p>"Soluções seguras e escaláveis que atendem perfeitamente às nossas necessidades."</p>
+                <cite>- Carlos Pereira, Gerente de Projetos</cite>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contato">
+        <div class="footer-content">
+            <div>
+                <h3>Sobre Nós</h3>
+                <ul>
+                    <li><a href="#sobre">Nossa História</a></li>
+                    <li><a href="#servicos">Equipe</a></li>
+                    <li><a href="carreiras.html">Carreiras</a></li> <!-- Link simulado -->
+                </ul>
+            </div>
+            <div>
+                <h3>Suporte</h3>
+                <ul>
+                    <li><a href="faq.html">FAQ</a></li> <!-- Link simulado -->
+                    <li><a href="#contato">Contato</a></li>
+                    <li><a href="ajuda.html">Ajuda</a></li> <!-- Link simulado -->
+                </ul>
+            </div>
+            <div>
+                <h3>Redes Sociais</h3>
+                <ul>
+                    <li><a href="https://www.linkedin.com/company/technova" target="_blank">LinkedIn</a></li>
+                    <li><a href="https://twitter.com/technova" target="_blank">Twitter</a></li>
+                    <li><a href="https://www.facebook.com/technova" target="_blank">Facebook</a></li>
+                </ul>
+            </div>
+        </div>
+        <p>&copy; 2023 TechNova. Todos os direitos reservados.</p>
+        <a href="#home" class="back-to-top" title="Voltar ao Topo">↑</a> <!-- Link interno para topo -->
+    </footer>
+</body>
+</html>
