@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currículo - Gustavo Oliveira Silva</title>
+    <style>
+        /* Estilos Dark Mode Modernos */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap');
+        
+        :root {
+            --primary: #4299e1;
+            --primary-dark: #3182ce;
+            --secondary: #63b3ed;
+            --dark: #1a202c;
+            --darker: #0f1419;
+            --light: #e2e8f0;
+            --lighter: #f7fafc;
+            --gray: #2d3748;
+            --gray-light: #4a5568;
+            --highlight: #4fd1c5;
+            --highlight-dark: #38b2ac;
+            --success: #48bb78;
+            --warning: #ed8936;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--light);
+            background: linear-gradient(135deg, var(--darker) 0%, #0a0e17 100%);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        
+        .resume {
+            background-color: var(--dark);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(66, 153, 225, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            max-width: 900px;
+            width: 100%;
+            transition: transform 0.3s ease;
+        }
+        
+        .resume:hover {
+            transform: translateY(-5px);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--gray) 100%);
+            color: var(--lighter);
+            padding: 40px;
+            text-align: center;
+            border-bottom: 4px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(66,153,225,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        .profile-container {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .profile-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+            object-fit: cover;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .profile-img:hover {
+            transform: scale(1.05);
+            border-color: var(--highlight);
+            box-shadow: 0 15px 35px rgba(79, 209, 197, 0.3);
+        }
+        
+        .header-text h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            margin: 0;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #fff 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .header-text p {
+            margin: 10px 0 0;
+            font-size: 18px;
+            color: var(--highlight);
+            font-weight: 600;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            background: rgba(45, 55, 72, 0.7);
+            padding: 8px 16px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-item:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        .contact-icon {
+            font-size: 18px;
+        }
+        
+        .email-icon {
+            width: 18px;
+            height: 18px;
+            display: inline-block;
+            background: currentColor;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z'/%3E%3Cpolyline points='22,6 12,13 2,6'/%3E%3C/svg%3E") no-repeat center;
+            mask-size: contain;
+            background-color: currentColor;
+        }
+        
+        section {
+            padding: 30px 40px;
+            border-bottom: 1px solid var(--gray);
+            transition: background 0.3s ease;
+        }
+        
+        section:hover {
+            background: rgba(45, 55, 72, 0.3);
+        }
+        
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary);
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 24px;
+            border-left: 4px solid var(--highlight);
+            padding-left: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h3 {
+            margin-bottom: 8px;
+            color: var(--lighter);
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        p, li {
+            color: var(--light);
+        }
+        
+        .date {
+            color: var(--secondary);
+            font-style: italic;
+            font-size: 13px;
+        }
+        
+        ul {
+            padding-left: 25px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        li::before {
+            content: "▹";
+            position: absolute;
+            left: -20px;
+            color: var(--highlight);
+        }
+        
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+        }
+        
+        .skill-category {
+            margin-bottom: 20px;
+            background: rgba(45, 55, 72, 0.3);
+            padding: 15px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-category:hover {
+            background: rgba(45, 55, 72, 0.5);
+            transform: translateY(-3px);
+        }
+        
+        .skill-category h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: var(--highlight);
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: var(--gray);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--highlight));
+            border-radius: 10px;
+            box-shadow: 0 0 8px rgba(79, 209, 197, 0.5);
+            transition: width 0.5s ease;
+        }
+        
+        .intermediate { width: 65%; }
+        .basic { width: 40%; }
+        .advanced { width: 85%; }
+        .learning { width: 30%; }
+        
+        .tag {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gray), var(--dark));
+            color: var(--highlight);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            border: 1px solid var(--primary);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+        
+        .tag:hover {
+            background: linear-gradient(135deg, var(--primary), var(--highlight));
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(66, 153, 225, 0.3);
+        }
+        
+        .course-list {
+            list-style: none;
+            padding-left: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+        }
+        
+        .course-list li {
+            margin-bottom: 0;
+            padding: 12px 15px;
+            background: rgba(45, 55, 72, 0.3);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .course-list li:hover {
+            background: rgba(45, 55, 72, 0.6);
+            transform: translateX(5px);
+        }
+        
+        .course-list li::before {
+            content: "📘";
+            position: static;
+            margin-right: 10px;
+            color: var(--highlight);
+        }
+        
+        .course-title {
+            font-weight: 700;
+            color: var(--lighter);
+            display: block;
+            font-size: 14px;
+        }
+        
+        .course-date {
+            font-size: 11px;
+            color: var(--secondary);
+            display: block;
+            margin-top: 5px;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .info-card {
+            background: rgba(45, 55, 72, 0.3);
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .info-card strong {
+            color: var(--highlight);
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 10px;
+            }
+            
+            .header {
+                padding: 25px;
+            }
+            
+            section {
+                padding: 20px 25px;
+            }
+            
+            .profile-img {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .header-text h1 {
+                font-size: 28px;
+            }
+            
+            .contact-info {
+                gap: 12px;
+            }
+            
+            .contact-item {
+                padding: 5px 12px;
+                font-size: 12px;
+            }
+            
+            .course-list {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media print {
+            body {
+                background: var(--dark);
+                padding: 0;
+            }
+            
+            .resume {
+                box-shadow: none;
+                border-radius: 0;
+                transform: none;
+            }
+            
+            .tag:hover {
+                transform: none;
+            }
+            
+            .contact-item:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume">
+        <header class="header">
+            <div class="profile-container">
+                <img src="recorte_imagem_praia.jpg" alt="Foto Gustavo" class="profile-img">
+                <div class="header-text">
+                    <h1>GUSTAVO OLIVEIRA SILVA</h1>
+                    <p>Estudante de Análise e Desenvolvimento de Sistemas | Front-end Developer</p>
+                </div>
+            </div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <span>(11) 95374-7003</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📧</span>
+                    <span>gustavooliveirasilva310@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📍</span>
+                    <span>São Paulo - SP</span>
+                </div>
+            </div>
+        </header>
+        
+        <section>
+            <h2>📌 RESUMO PROFISSIONAL</h2>
+            <p>Estudante de Análise e Desenvolvimento de Sistemas com foco em desenvolvimento front-end e grande disposição para aprender novas tecnologias. Busco minha primeira oportunidade na área de TI para aplicar e expandir meus conhecimentos técnicos.</p>
+            
+            <h3 style="margin-top: 15px;">🎯 Destaques:</h3>
+            <ul>
+                <li>Conhecimento em HTML, CSS, JavaScript e PHP</li>
+                <li>Atualmente aprendendo Java para back-end</li>
+                <li>Familiaridade com Visual Studio Code e Linux</li>
+                <li>Pacote Office: Word, Excel e PowerPoint <span class="badge">Intermediário</span></li>
+                <li>Noções básicas de redes e protocolos TCP/IP</li>
+                <li>Perfil proativo, organizado e com rápida capacidade de aprendizado</li>
+                <li>Disposto a aprender qualquer stack tecnológico exigido pela empresa</li>
+                <li>Interesse em desenvolvimento web, mobile e tecnologias emergentes</li>
+            </ul>
+        </section>
+        
+        <section>
+            <h2>🎓 FORMAÇÃO ACADÊMICA</h2>
+            <h3>🎓 Análise e Desenvolvimento de Sistemas</h3>
+            <p>UNINOVE - Universidade Nove de Julho</p>
+            <p class="date">📅 Previsão de conclusão: 2027</p>
+        </section>
+        
+        <section>
+            <h2>📚 FORMAÇÃO COMPLEMENTAR</h2>
+            <ul class="course-list">
+                <li><span class="course-title">💻 PROGRAMAÇÃO PARA SEGURANÇA DA INFORMAÇÃO</span><span class="course-date">MÓDULO - INFORMÁTICA (EAD) | 06/11/2025 a 11/12/2025</span></li>
+                <li><span class="course-title">🔒 SEGURANÇA DA INFORMAÇÃO</span><span class="course-date">MÓDULO - INFORMÁTICA (EAD) | 16/10/2025 a 28/11/2025</span></li>
+                <li><span class="course-title">🧠 LÓGICA DE PROGRAMAÇÃO</span><span class="course-date">MÓDULO - INFORMÁTICA (EAD) | 13/09/2025 a 01/11/2025</span></li>
+                <li><span class="course-title">📊 MODELAGEM DE DADOS</span><span class="course-date">MÓDULO - INFORMÁTICA (EAD) | 28/08/2025 a 11/10/2025</span></li>
+                <li><span class="course-title">🌐 REDES DE COMPUTADORES</span><span class="course-date">MÓDULO - INFORMÁTICA (EAD) | 07/08/2025 a 19/09/2025</span></li>
+                <li><span class="course-title">📢 MARKETING DIGITAL</span><span class="course-date">MÓDULO - INFORMÁTICA (EAD) | 09/05/2025 a 24/06/2025</span></li>
+                <li><span class="course-title">💼 EMPREENDEDORISMO E LEGISLAÇÃO</span><span class="course-date">MÓDULO - INFORMÁTICA (EAD) | 22/04/2025 a 14/06/2025</span></li>
+                <li><span class="course-title">⚙️ SISTEMAS OPERACIONAIS</span><span class="course-date">MÓDULO - INFORMÁTICA (EAD) | 28/03/2025 a 16/05/2025</span></li>
+                <li><span class="course-title">🖥️ ARQUITETURA DE COMPUTADORES</span><span class="course-date">MÓDULO - INFORMÁTICA (EAD) | 07/03/2025 a 26/04/2025</span></li>
+                <li><span class="course-title">🌐 DESENVOLVIMENTO PARA INTERNET</span><span class="course-date">MÓDULO - INFORMÁTICA (EAD)</span></li>
+                <li><span class="course-title">📝 Microsoft Word</span><span class="course-date">Intermediário - Criação de documentos profissionais</span></li>
+                <li><span class="course-title">📊 Microsoft Excel</span><span class="course-date">Intermediário - Planilhas, fórmulas e gráficos</span></li>
+                <li><span class="course-title">🎨 Microsoft PowerPoint</span><span class="course-date">Intermediário - Apresentações e design de slides</span></li>
+            </ul>
+        </section>
+        
+        <section>
+            <h2>💻 HABILIDADES TÉCNICAS</h2>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3>📝 Linguagens de Programação</h3>
+                    <div class="skill-name">
+                        <span>HTML/CSS</span>
+                        <span>Intermediário</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress intermediate"></div>
+                    </div>
+                    
+                    <div class="skill-name">
+                        <span>JavaScript</span>
+                        <span>Intermediário</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress intermediate"></div>
+                    </div>
+                    
+                    <div class="skill-name">
+                        <span>PHP</span>
+                        <span>Intermediário</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress intermediate"></div>
+                    </div>
+                    
+                    <div class="skill-name">
+                        <span>Java</span>
+                        <span>Aprendendo</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress learning"></div>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>🛠️ Ferramentas & Conceitos</h3>
+                    <div class="skill-name">
+                        <span>Visual Studio Code</span>
+                        <span>Intermediário</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress intermediate"></div>
+                    </div>
+                    
+                    <div class="skill-name">
+                        <span>Pacote Office (Word/Excel/PPT)</span>
+                        <span>Intermediário</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress intermediate"></div>
+                    </div>
+                    
+                    <div class="skill-name">
+                        <span>Linux</span>
+                        <span>Básico</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress basic"></div>
+                    </div>
+                    
+                    <div class="skill-name">
+                        <span>Redes TCP/IP</span>
+                        <span>Básico</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress basic"></div>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>🤝 Habilidades Interpessoais</h3>
+                    <div class="skill-name">
+                        <span>Aprendizado Rápido</span>
+                        <span>Avançado</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress advanced"></div>
+                    </div>
+                    
+                    <div class="skill-name">
+                        <span>Trabalho em Equipe</span>
+                        <span>Intermediário</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress intermediate"></div>
+                    </div>
+                    
+                    <div class="skill-name">
+                        <span>Proatividade</span>
+                        <span>Intermediário</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress intermediate"></div>
+                    </div>
+                    
+                    <div class="skill-name">
+                        <span>Organização</span>
+                        <span>Intermediário</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress intermediate"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 25px;">🚀 Disponível para aprender:</h3>
+            <div>
+                <span class="tag">React</span>
+                <span class="tag">Angular</span>
+                <span class="tag">Vue.js</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">Python</span>
+                <span class="tag">Spring Boot</span>
+                <span class="tag">SQL</span>
+                <span class="tag">MongoDB</span>
+                <span class="tag">AWS</span>
+                <span class="tag">Docker</span>
+                <span class="tag">Git/GitHub</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Cybersecurity</span>
+            </div>
+        </section>
+        
+        <section>
+            <h2>🌐 IDIOMAS</h2>
+            <div class="skill-name">
+                <span>🇧🇷 Português</span>
+                <span>Nativo</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress advanced"></div>
+            </div>
+            
+            <div class="skill-name">
+                <span>🇺🇸 Inglês</span>
+                <span>Básico</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress basic"></div>
+            </div>
+        </section>
+        
+        <section>
+            <h2>ℹ️ INFORMAÇÕES ADICIONAIS</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <strong>💰 Pretensão Salarial</strong>
+                    <span>R$ 2.000,00</span>
+                </div>
+                <div class="info-card">
+                    <strong>📋 Disponibilidade</strong>
+                    <span>Estágio | Jovem Aprendiz | Júnior</span>
+                </div>
+                <div class="info-card">
+                    <strong>⏰ Carga Horária</strong>
+                    <span>Flexível</span>
+                </div>
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <p><strong>🔗 LinkedIn:</strong> <a href="https://www.linkedin.com/in/gustavo-silva-98a48b35a/" target="_blank" style="color: var(--highlight); text-decoration: none; border-bottom: 1px solid var(--highlight);">linkedin.com/in/gustavo-silva-98a48b35a</a></p>
+                <p><strong>🐙 GitHub:</strong> <a href="https://github.com/MichaelKaiser-dev" target="_blank" style="color: var(--highlight); text-decoration: none; border-bottom: 1px solid var(--highlight);">github.com/MichaelKaiser-dev</a></p>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
